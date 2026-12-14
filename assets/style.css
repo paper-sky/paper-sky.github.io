@@ -83,6 +83,18 @@ footer{border-top:1px solid var(--line);padding:28px clamp(16px,4vw,48px) 96px;
 .aff-card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:12px 15px;margin:14px 0;font-size:.86rem}
 .aff-card .aff-head{margin:0 0 6px}.aff-card .badge{display:inline-block;background:var(--badge-bg);color:var(--gold);border:1px solid rgba(245,158,11,.35);border-radius:999px;padding:2px 9px;font:700 .7rem/1.3 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
 .aff-meta,.aff-disc{color:var(--muted);font-size:.78rem;margin:6px 0 0}
+details.profi{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--moon);border-radius:14px;padding:12px 16px;margin:16px 0}
+details.profi summary{cursor:pointer;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.82rem;color:var(--moon);font-weight:700;letter-spacing:.03em;list-style:none}
+details.profi summary::-webkit-details-marker{display:none}
+details.profi summary::before{content:"▸ ";color:var(--gold)}
+details.profi[open] summary::before{content:"▾ "}
+details.profi table,.profi-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.84rem;font-family:"JetBrains Mono",ui-monospace,monospace}
+details.profi th,details.profi td,.profi-table th,.profi-table td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+details.profi th,.profi-table th{color:var(--muted);font-weight:600}
+.was-is-will{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:18px 0}
+.wiw-card{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wiw-card h3{margin:0 0 6px;font-size:.9rem;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.disc-banner{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:12px 15px;font-size:.84rem;color:var(--paper);margin-top:16px}
 #cookiebar .cb-actions{display:flex;gap:8px;flex-wrap:nowrap}
 #cookiebar .ghost{opacity:.65}
 @media (max-width:640px){
