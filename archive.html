@@ -7,6 +7,10 @@ description: All Paper Sky chapters — paper trading decisions, in plain Englis
 <ul class="cards">
   {% assign eps = site.journal | sort: "date" | reverse %}
   {% for ep in eps %}
+    {% assign ep_day = ep.date | date: "%Y-%m-%d" %}
     <li><a href="{{ ep.url | relative_url }}">{{ ep.title }}</a><br><span class="muted">{{ ep.date | date: "%B %-d, %Y" }}</span></li>
+    {% if ep_day == "2026-12-06" %}
+      <li class="archive-gap"><strong>Archive gap: 2026-12-03 &ndash; 2026-12-05</strong><br><span class="muted">No Paper Sky journal chapters published during the 2026-12-03..2026-12-05 pipeline cutover window.</span></li>
+    {% endif %}
   {% endfor %}
 </ul>
