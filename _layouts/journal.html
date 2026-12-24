@@ -1,9 +1,58 @@
 ---
 layout: default
 ---
-<article class="chapter">
+{% assign snap_raw = page.snapshot | default: "00:00 UTC" | strip %}
+{% assign snap_hhmm = snap_raw | remove: " UTC" | strip %}
+{% assign snap_date_iso = page.date | date: "%Y-%m-%d" %}
+{% assign snap_as_of_raw = snap_date_iso | append: " " | append: snap_raw %}
+{% if snap_hhmm contains ":" %}
+  {% assign snap_iso = snap_date_iso | append: "T" | append: snap_hhmm | append: ":00Z" %}
+  {% assign utc_sec = snap_iso | date: "%s" | plus: 0 %}
+  {% assign snap_m = page.date | date: "%-m" | plus: 0 %}
+  {% assign snap_d = page.date | date: "%-d" | plus: 0 %}
+  {% assign snap_w = page.date | date: "%w" | plus: 0 %}
+  {% assign snap_h = snap_hhmm | slice: 0, 2 | plus: 0 %}
+  {% assign riga_offset = 7200 %}
+  {% assign riga_tz = "EET" %}
+  {% if snap_m > 3 and snap_m < 10 %}
+    {% assign riga_offset = 10800 %}
+    {% assign riga_tz = "EEST" %}
+  {% elsif snap_m == 3 %}
+    {% assign dow_31 = 31 | minus: snap_d | plus: snap_w | modulo: 7 %}
+    {% assign last_sun = 31 | minus: dow_31 %}
+    {% if snap_d > last_sun %}
+      {% assign riga_offset = 10800 %}
+      {% assign riga_tz = "EEST" %}
+    {% elsif snap_d == last_sun and snap_h >= 1 %}
+      {% assign riga_offset = 10800 %}
+      {% assign riga_tz = "EEST" %}
+    {% endif %}
+  {% elsif snap_m == 10 %}
+    {% assign dow_31 = 31 | minus: snap_d | plus: snap_w | modulo: 7 %}
+    {% assign last_sun = 31 | minus: dow_31 %}
+    {% if snap_d < last_sun %}
+      {% assign riga_offset = 10800 %}
+      {% assign riga_tz = "EEST" %}
+    {% elsif snap_d == last_sun and snap_h < 1 %}
+      {% assign riga_offset = 10800 %}
+      {% assign riga_tz = "EEST" %}
+    {% endif %}
+  {% endif %}
+  {% assign riga_sec = utc_sec | plus: riga_offset %}
+  {% assign riga_date_iso = riga_sec | date: "%Y-%m-%d" %}
+  {% if riga_date_iso == snap_date_iso %}
+    {% assign riga_disp = riga_sec | date: "%H:%M" | append: " " | append: riga_tz %}
+  {% else %}
+    {% assign riga_disp = riga_sec | date: "%-d %b %H:%M" | append: " " | append: riga_tz %}
+  {% endif %}
+  {% assign human_dual = page.date | date: "%-d %b %Y" | append: ", " | append: snap_hhmm | append: " UTC (" | append: riga_disp | append: ")" %}
+{% else %}
+  {% assign snap_iso = snap_date_iso %}
+  {% assign human_dual = page.date | date: "%-d %b %Y" | append: " UTC" %}
+{% endif %}
+<article class="chapter" data-as-of-utc="{{ snap_as_of_raw }}">
   {% include article-ld.html %}
-  <p class="eyebrow">PAPER SKY · {{ page.date | date: "%B %-d, %Y" }} · as_of {{ page.date | date: "%Y-%m-%d" }} {{ page.snapshot | default: "00:00 UTC" }}</p>
+  <p class="eyebrow">PAPER SKY &middot; <time datetime="{{ snap_iso }}" data-as-of-utc="{{ snap_as_of_raw }}">{{ human_dual }}</time></p>
   <h1>{{ page.title }}</h1>
   <p class="lede">{{ page.cold_open }}</p>
 
@@ -13,7 +62,7 @@ layout: default
   </section>
 
   <p class="hook"><strong>Tomorrow hook</strong> — {{ page.hook }}</p>
-  <p class="sky-note"><strong>Sky note (experiment)</strong> — {{ page.sky_note }} (as_of {{ page.date | date: "%Y-%m-%d" }} {{ page.snapshot | default: "UTC" }}) <a href="https://skychapter.sok.lv/" rel="noopener">Source: the sky, not a signal ↗</a></p>
+  <p class="sky-note"><strong>Sky note (experiment)</strong> — {{ page.sky_note }} (<time datetime="{{ snap_iso }}" data-as-of-utc="{{ snap_as_of_raw }}">{{ human_dual }}</time>) <a href="https://skychapter.sok.lv/" rel="noopener">Source: the sky, not a signal ↗</a></p>
   {% include kraser-videos.html %}
   <p class="muted"><strong>Core Track Notice:</strong> Virtual $1,000 paper simulation only (Core track WAIT-only, 0 executed live/Core trades; not investment advice).</p>
   <p><a class="cta" href="{{ '/' | relative_url }}">Back to today's board →</a></p>
