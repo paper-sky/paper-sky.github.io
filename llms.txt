@@ -3,7 +3,7 @@
 The market, one paper chapter a day. Real keyless market data, ELI5 explanations, an honest simulated ledger, and a humorous Sky note that is never a signal. Paper trading only — no real orders, no investment advice.
 
 ## Entry points
-- [Today](/): five measurements, verdict, ledger, news, tomorrow hook
+- [Latest Desk & Chapters](/): 4H Desk snapshot board (00/04/08/12/16/20:05 UTC) plus daily chapters (published 00:45 UTC on the 00:05 UTC snapshot)
 - [Chapter 1](/journal/2026-11-25/): full analysis
 - [RSI](/notes/rsi/): oversold is a condition, not a trigger
 - [RWA](/notes/rwa/): tokenised real-world assets and what RWA TVL measures

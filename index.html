@@ -8,12 +8,12 @@ description: "Daily Profi-ELI5 global macro and deterministic paper trading jour
 <section class="panel">
   <span class="tag">DAILY ARCHIVE</span>
   <h2>Paper Sky Chapters</h2>
-  <p class="muted">Every daily 08:30 UTC chapter runs a strict Was &rarr; Is &rarr; Will Be check: scoring prior hypotheses honestly before pairing Stream A global macro drivers with Stream B 1W/1D/4H indicators. Educational paper simulation only &mdash; not investment advice.</p>
+  <p class="muted">Daily chapters publish at <strong>00:45 UTC</strong> anchored on the <strong>00:05 UTC</strong> 4H market snapshot, while the deterministic <code>sok-trade</code> 4H Desk updates every 4 hours (<strong>00:05, 04:05, 08:05, 12:05, 16:05, 20:05 UTC</strong>; intraday ticks tracked on <a href="https://www.sok.lv/live/" rel="noopener">sok.lv/live</a>). Every chapter runs a strict Was &rarr; Is &rarr; Will Be check pairing Stream A global macro drivers with Stream B 1W/1D/4H indicators. Educational paper simulation only &mdash; not investment advice.</p>
   <ul class="board-list">
     {% assign sorted_journal = site.journal | sort: 'date' | reverse %}
     {% for entry in sorted_journal limit: 18 %}
       <li>
-        <strong>{{ entry.date }}</strong> &middot; <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+        <strong>{{ entry.date }}{% if entry.snapshot %} &middot; {{ entry.snapshot }}{% endif %}</strong> &middot; <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
         {% if entry.cold_open %}<div class="muted">{{ entry.cold_open | escape }}</div>{% endif %}
       </li>
     {% endfor %}

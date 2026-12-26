@@ -16,6 +16,9 @@ description: Data sources, paper rules, risk limits and cookies for Paper Sky.
   <li><strong>News:</strong> public RSS feeds and web search, presented as neutral facts.</li>
 </ul>
 
+<h2>Cadence: Daily Chapter vs. 4H Desk</h2>
+<p><strong>Daily chapters</strong> publish at <strong>00:45 UTC</strong> anchored on the fixed <strong>00:05 UTC</strong> 4H snapshot. Separately, the deterministic <code>sok-trade</code> <strong>4H Desk</strong> ticks every 4 hours (<strong>00:05, 04:05, 08:05, 12:05, 16:05, 20:05 UTC</strong>); intraday updates appear on <a href="https://www.sok.lv/live/" rel="noopener">sok.lv/live</a> and on the homepage board snapshot captured at build time.</p>
+
 <h2>Risk rules (hard)</h2>
 <ol>
   <li>Paper bankroll: <strong>$1,000</strong>. Risk per trade: <strong>1% = $10</strong>.</li>
